@@ -46,6 +46,7 @@ These four examples are included, and each one can be changed in every part. Sho
 **Levels**
 - 3D and 2D, mixed in one game, as many levels as you like
 - Shape and paint the ground, draw roads, plant trees, add water, weather, fog and time of day
+- Pick a thing and it follows the mouse until you click where it should stand
 - Tile maps with smart brushes, layers and moving backgrounds
 - Nine kinds of camera for 3D, four for 2D
 

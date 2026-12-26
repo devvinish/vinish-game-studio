@@ -27,7 +27,7 @@ export const GROUPS = [
     ['Keys of the studio', 'shortcuts keyboard hotkeys help', 'A list of all keys that work in the studio.', 'project/Keys and help', 'project/Keys and help'],
   ]],
   ['Adding things', [
-    ['Library', 'models assets objects pictures sounds sprites', 'Models, pictures, sounds and effects that are ready to use. Click one to add it, or drag it into the level.', 'lib/Library', 'lib/Library'],
+    ['Library', 'models assets objects pictures sounds sprites', 'Models, pictures, sounds and effects that are ready to use. Click one, then click where it should stand.', 'lib/Library', 'lib/Library'],
     ['Bring in your own file', 'upload import glb png mp3 custom model image', 'Adds a model, picture or sound from your computer. It stays in your browser and is not sent anywhere.', 'add/My own file', 'add/My own file'],
     ['Ready-made things', 'preset enemy player coin door trap prefab', 'Things that already work: heroes, enemies, coins, doors, traps and more. The quickest way to build.', 'add/Ready-made', 'add/Ready-made'],
     ['Add a shape', 'box ball cube cylinder primitive block circle', 'Adds a simple shape. Good for floors, walls and platforms.', 'add/Shape', 'add/Shape'],

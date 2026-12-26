@@ -2,6 +2,20 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-26
+
+### Added
+
+- A new thing sticks to the mouse pointer until you click where it should stand. R turns it, Shift + wheel changes its size, Shift + click places more, Esc puts it back
+- Things rest on what is below them, and stand beside a wall instead of inside it
+- Very small models and pictures are made bigger when you take them, so they are easy to see. One button brings the real size back
+- Models start loading when the pointer rests on them
+- A progress bar shows what is still loading, with a Try again button when a file fails
+
+### Changed
+
+- The studio fills the whole window
+
 ## [1.0.0] - 2026-12-26
 
 First public release.
@@ -18,4 +32,5 @@ First public release.
 - Downloads as a web zip, one HTML file, or full source code
 - Library folder for your own packs, and a CC0 starter pack made by code
 
+[1.1.0]: https://github.com/devvinish/vinish-game-studio/releases/tag/v1.1.0
 [1.0.0]: https://github.com/devvinish/vinish-game-studio/releases/tag/v1.0.0
