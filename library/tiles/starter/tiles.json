@@ -1,0 +1,133 @@
+{
+ "tileSize": 16,
+ "pixelArt": true,
+ "sheets": {
+  "platformer": {
+   "columns": 8,
+   "tiles": {
+    "ground-tl": 0,
+    "ground-t": 1,
+    "ground-tr": 2,
+    "ground-l": 3,
+    "ground-c": 4,
+    "ground-r": 5,
+    "ground-bl": 6,
+    "ground-b": 7,
+    "ground-br": 8,
+    "ground-single": 9,
+    "ground-pillar": 10,
+    "ground-strip-l": 11,
+    "ground-strip-m": 12,
+    "ground-strip-r": 13,
+    "slope-up": 14,
+    "slope-down": 15,
+    "stone-block": 16,
+    "crate": 17,
+    "brick-wall": 18,
+    "back-wall": 19,
+    "one-way-l": 20,
+    "bridge-l": 21,
+    "one-way-m": 22,
+    "bridge-m": 23,
+    "one-way-r": 24,
+    "bridge-r": 25,
+    "ladder": 26,
+    "water-top": 27,
+    "water-body": 28,
+    "grass-tuft": 29,
+    "flowers": 30
+   }
+  },
+  "topdown": {
+   "columns": 8,
+   "tiles": {
+    "grass": 0,
+    "grass-tuft": 1,
+    "dirt": 2,
+    "sand": 3,
+    "paving": 4,
+    "stone-wall": 5,
+    "wang-path-00": 6,
+    "wang-path-01": 7,
+    "wang-path-02": 8,
+    "wang-path-03": 9,
+    "wang-path-04": 10,
+    "wang-path-05": 11,
+    "wang-path-06": 12,
+    "wang-path-07": 13,
+    "wang-path-08": 14,
+    "wang-path-09": 15,
+    "wang-path-10": 16,
+    "wang-path-11": 17,
+    "wang-path-12": 18,
+    "wang-path-13": 19,
+    "wang-path-14": 20,
+    "wang-path-15": 21,
+    "wang-water-00": 22,
+    "wang-water-01": 23,
+    "wang-water-02": 24,
+    "wang-water-03": 25,
+    "wang-water-04": 26,
+    "wang-water-05": 27,
+    "wang-water-06": 28,
+    "wang-water-07": 29,
+    "wang-water-08": 30,
+    "wang-water-09": 31,
+    "wang-water-10": 32,
+    "wang-water-11": 33,
+    "wang-water-12": 34,
+    "wang-water-13": 35,
+    "wang-water-14": 36,
+    "wang-water-15": 37
+   },
+   "wang": {
+    "sets": {
+     "wang-path": {
+      "first": "Grass",
+      "second": "Path",
+      "tiles": {
+       "0": 6,
+       "1": 7,
+       "2": 8,
+       "3": 9,
+       "4": 10,
+       "5": 11,
+       "6": 12,
+       "7": 13,
+       "8": 14,
+       "9": 15,
+       "10": 16,
+       "11": 17,
+       "12": 18,
+       "13": 19,
+       "14": 20,
+       "15": 21
+      }
+     },
+     "wang-water": {
+      "first": "Grass",
+      "second": "Water",
+      "tiles": {
+       "0": 22,
+       "1": 23,
+       "2": 24,
+       "3": 25,
+       "4": 26,
+       "5": 27,
+       "6": 28,
+       "7": 29,
+       "8": 30,
+       "9": 31,
+       "10": 32,
+       "11": 33,
+       "12": 34,
+       "13": 35,
+       "14": 36,
+       "15": 37
+      }
+     }
+    }
+   }
+  }
+ }
+}

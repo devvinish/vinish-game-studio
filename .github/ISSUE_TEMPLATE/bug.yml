@@ -1,0 +1,15 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: What happened, description: And what did you expect instead? }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: How to repeat it, placeholder: "1. Start a blank 2D game\n2. ..." }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Browser and system, placeholder: Chrome 140 on Windows 11 }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Messages or a picture, description: The Log button above the running game shows mistakes. You can also attach a project file. }

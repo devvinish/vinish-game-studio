@@ -1,0 +1,34 @@
+{
+  "name": "vinish-game-studio",
+  "version": "1.0.0",
+  "description": "Make 3D and 2D browser games without code. Editor, engine and one-click downloads, all in the browser.",
+  "keywords": ["game-engine", "game-editor", "level-editor", "no-code", "threejs", "webgl", "rapier", "html5-games", "2d", "3d", "gamedev"],
+  "homepage": "https://github.com/devvinish/vinish-game-studio#readme",
+  "bugs": "https://github.com/devvinish/vinish-game-studio/issues",
+  "repository": { "type": "git", "url": "git+https://github.com/devvinish/vinish-game-studio.git" },
+  "license": "AGPL-3.0-or-later AND MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.11" },
+  "scripts": {
+    "start": "npm run build && node serve.mjs",
+    "build": "node tools/library.mjs && node build.mjs",
+    "library": "node tools/library.mjs",
+    "starter": "node tools/starter.mjs",
+    "serve": "node serve.mjs",
+    "test": "node --test tests/studio.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/theme-one-dark": "^6.1.3",
+    "@codemirror/view": "^6.44.5",
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "codemirror": "^6.0.2",
+    "three": "^0.170.0"
+  }
+}

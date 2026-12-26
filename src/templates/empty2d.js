@@ -1,0 +1,4 @@
+// A blank 2D game: a small floor, one hero, and nothing else.
+import { b, w, project, scene } from './kit.js';
+import { tiles, spr, layers } from './kit2d.js';
+export const make = () => { const floor = tiles('starter/platformer', Array.from({ length: 3 }, () => '#'.repeat(40)), { smart: { '#': 'ground' }, name: 'Ground tiles' }); return project({ name: 'My 2D game', settings: { title: 'My 2D game', subtitle: '', goal: '', steps: ['Run with A and D or the arrow keys.', 'Space jumps. Press it again in the air to jump higher.'], lives: 3 }, hud: [w('number', 'tr', { label: 'Score', source: 'score' })], scenes: [scene({ name: 'Level 1', dim: '2d', view: 'side', layers: layers(), world: { back: { color: '#7cc4f5', color2: '#d9f0ff', layers: [] }, look: {}, gravity: 40 }, camera: { type: 'two', size: 14 }, objects: [floor, spr('a:starter/bot', 'Robot', 8, 3, { tags: ['player'], behaviours: [b('hero')] })] })] }); };

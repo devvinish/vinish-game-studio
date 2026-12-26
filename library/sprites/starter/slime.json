@@ -1,0 +1,86 @@
+{
+ "frames": {
+  "idle-0": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 20,
+    "h": 14
+   }
+  },
+  "idle-1": {
+   "frame": {
+    "x": 20,
+    "y": 0,
+    "w": 20,
+    "h": 14
+   }
+  },
+  "walk-0": {
+   "frame": {
+    "x": 40,
+    "y": 0,
+    "w": 20,
+    "h": 14
+   }
+  },
+  "walk-1": {
+   "frame": {
+    "x": 60,
+    "y": 0,
+    "w": 20,
+    "h": 14
+   }
+  },
+  "walk-2": {
+   "frame": {
+    "x": 80,
+    "y": 0,
+    "w": 20,
+    "h": 14
+   }
+  },
+  "walk-3": {
+   "frame": {
+    "x": 100,
+    "y": 0,
+    "w": 20,
+    "h": 14
+   }
+  }
+ },
+ "animations": {
+  "idle": [
+   "idle-0",
+   "idle-1"
+  ],
+  "walk": [
+   "walk-0",
+   "walk-1",
+   "walk-2",
+   "walk-3"
+  ]
+ },
+ "meta": {
+  "image": "slime.png",
+  "size": {
+   "w": 120,
+   "h": 14
+  },
+  "studio": {
+   "pixelArt": true,
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "fps": {
+    "idle": 3,
+    "walk": 8
+   },
+   "loop": {
+    "jump": false,
+    "fall": false
+   }
+  }
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "frames": {
+  "idle-0": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 12,
+    "h": 12
+   }
+  },
+  "idle-1": {
+   "frame": {
+    "x": 12,
+    "y": 0,
+    "w": 12,
+    "h": 12
+   }
+  },
+  "idle-2": {
+   "frame": {
+    "x": 24,
+    "y": 0,
+    "w": 12,
+    "h": 12
+   }
+  },
+  "idle-3": {
+   "frame": {
+    "x": 36,
+    "y": 0,
+    "w": 12,
+    "h": 12
+   }
+  }
+ },
+ "animations": {
+  "idle": [
+   "idle-0",
+   "idle-1",
+   "idle-2",
+   "idle-3"
+  ]
+ },
+ "meta": {
+  "image": "coin.png",
+  "size": {
+   "w": 48,
+   "h": 12
+  },
+  "studio": {
+   "pixelArt": true,
+   "pivot": {
+    "x": 0.5,
+    "y": 1
+   },
+   "fps": {
+    "idle": 8
+   },
+   "loop": {
+    "jump": false,
+    "fall": false
+   }
+  }
+ }
+}

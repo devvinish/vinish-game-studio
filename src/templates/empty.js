@@ -1,0 +1,3 @@
+// Nothing but ground, light and a hero.
+import { model, b, w, ground, project, scene } from './kit.js';
+export const make = () => project({ name: 'My game', settings: { title: 'My game', subtitle: '', goal: '', steps: ['Walk with WASD and look with the mouse.', 'Space jumps, Shift runs.'], lives: 3 }, hud: [w('number', 'tr', { label: 'Score', source: 'score' })], scenes: [scene({ name: 'Level 1', world: { ground: ground({ size: 160, res: 129, hills: 18 }), sky: { time: 13.5, azimuth: 40, clouds: .4 }, fog: { near: 90, far: 380 }, look: { bloom: .2 } }, camera: { type: 'third' }, objects: [model('starter/robot', 'Robot', [0, 0, 0], { rot: [0, 180, 0], tags: ['player'], behaviours: [b('character', { speed: 6, run: 9 }), b('health', { bar: false })] })] })] });
