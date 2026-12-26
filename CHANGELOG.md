@@ -2,6 +2,12 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.2] - 2026-12-26
+
+### Fixed
+
+- The settings panel stays where you scrolled it when you change a setting
+
 ## [1.1.1] - 2026-12-26
 
 ### Changed
@@ -43,5 +49,7 @@ First public release.
 - Downloads as a web zip, one HTML file, or full source code
 - Library folder for your own packs, and a CC0 starter pack made by code
 
+[1.1.2]: https://github.com/devvinish/vinish-game-studio/releases/tag/v1.1.2
+[1.1.1]: https://github.com/devvinish/vinish-game-studio/releases/tag/v1.1.1
 [1.1.0]: https://github.com/devvinish/vinish-game-studio/releases/tag/v1.1.0
 [1.0.0]: https://github.com/devvinish/vinish-game-studio/releases/tag/v1.0.0

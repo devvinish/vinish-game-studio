@@ -90,7 +90,7 @@ export class App {
     if (w !== 'right') { if (this.mode === 'scene') this.leftScene(); else this.swap(this.left, () => [h('div.phead', h('h2', 'World')), h('div.scroll', (this.two ? world2D : worldPanel)(this))]); } if (w !== 'left') { this.swap(this.right, () => h('div.scroll', inspector(this))); this.drawBar(); }
   }
   swap(box, make) { // rebuild a panel but keep the scroll place and what had the focus
-    const q = 'input,select,textarea,button,summary', a = this.root.activeElement, L = [...box.querySelectorAll(q)], i = a ? L.indexOf(a) : -1, tag = a?.tagName, lab = a?.getAttribute?.('aria-label'), sel = i >= 0 && a.selectionStart != null && /text|search/.test(a.type) ? [a.selectionStart, a.selectionEnd] : null, sc = [...box.querySelectorAll('.scroll,.pmain,.side')].map(x => x.scrollTop); clear(box, make()); [...box.querySelectorAll('.scroll,.pmain,.side')].forEach((x, k) => { if (sc[k]) x.scrollTop = sc[k]; });
+    const q = 'input,select,textarea,button,summary', a = this.root.activeElement, L = [...box.querySelectorAll(q)], i = a ? L.indexOf(a) : -1, tag = a?.tagName, lab = a?.getAttribute?.('aria-label'), sel = i >= 0 && a.selectionStart != null && /text|search/.test(a.type) ? [a.selectionStart, a.selectionEnd] : null, sc = [...box.querySelectorAll('.scroll,.pmain,.side')].map(x => x.scrollTop); clear(box, make()); [...box.querySelectorAll('.scroll,.pmain,.side')].forEach((x, k) => { if (sc[k]) keepAt(x, sc[k]); });
     if (i >= 0) { const N = [...box.querySelectorAll(q)], n = N[i]?.tagName === tag && N[i].getAttribute('aria-label') === lab ? N[i] : N.find(x => x.tagName === tag && lab && x.getAttribute('aria-label') === lab); if (n) { n.focus({ preventScroll: true }); if (sel) try { n.setSelectionRange(...sel); } catch { } } }
   }
   // ---- left side of the Scene tab: the list of things, and the library ----
@@ -182,5 +182,11 @@ export class App {
   }
 }
 const RAY = new THREE.Raycaster(), DOWN = new THREE.Vector3(0, -1, 0), structuredCloneSafe = o => JSON.parse(JSON.stringify(o || {}));
+// puts a panel back where it was scrolled. Some rows (a model's colours) come a moment later, so the room for them is kept until then
+function keepAt(x, y) {
+  x.scrollTop = y; if (x.scrollTop >= y - 1) return; x.style.overflowAnchor = 'none'; const t0 = performance.now(), own = parseFloat(getComputedStyle(x).paddingBottom) || 0; let pad = 0;
+  const fit = () => { const miss = y + x.clientHeight - (x.scrollHeight - pad); pad = Math.max(0, miss); x.style.paddingBottom = pad ? own + pad + 'px' : ''; }; fit(); x.scrollTop = y;
+  const step = () => { if (!x.isConnected || Math.abs(x.scrollTop - y) > 2) { x.style.paddingBottom = ''; return; } fit(); if (pad && performance.now() - t0 < 900) requestAnimationFrame(step); else x.style.paddingBottom = ''; }; requestAnimationFrame(step);
+}
 export function mount(host, o) { const a = new App(host, o); a.start(); return a; }
 if (typeof document !== 'undefined') { const n = document.querySelector('[data-game-studio]'); if (n && !window.gameStudio) window.gameStudio = mount(n, window.GAME_STUDIO || {}); }
