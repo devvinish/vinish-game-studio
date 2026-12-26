@@ -13,7 +13,7 @@ import { scriptsPanel } from './scripts.js';
 import { gamePanel } from './gamepanel.js';
 import { downloadDialog, projectFile, readProject, tidy } from './exporter.js';
 import { aiDialog } from './ai.js';
-import { Player } from './play.js';
+import { Player, engine } from './play.js';
 import { PRESETS, PLAIN } from './presets.js';
 import { home } from './home.js';
 import { Assets } from '../engine/models.js';
@@ -36,16 +36,19 @@ const MODES = { scene: ['Scene', 'cube'], world: ['World', 'sun'], rules: ['Rule
 const pref = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem('vgs:' + k)); localStorage.setItem('vgs:' + k, JSON.stringify(v)); } catch { return null; } };
 export class App {
   constructor(host, o = {}) {
-    this.base = o.base || 'dist/'; this.lib = o.lib || ((site, path) => 'library/' + site + '/' + path.split('/').map(encodeURIComponent).join('/')); this.mac = /Mac|iP/.test(navigator.platform); this.mem = new Map(); this.playSaved = pref('played') || {};
+    this.base = o.base || 'dist/'; this.backup = o.backup; this.get = o.get; this.lib = o.lib || ((site, path) => 'library/' + site + '/' + path.split('/').map(encodeURIComponent).join('/')); this.mac = /Mac|iP/.test(navigator.platform); this.mem = new Map(); this.playSaved = pref('played') || {};
     const root = this.root = host.attachShadow({ mode: 'open' }); root.append(h('style', css)); this.el = h('div.app', { id: 'gs-app' }); if (EDITION.adRoom && (location.hostname.endsWith(EDITION.adRoom[0]) || /[?&]ad\b/.test(location.search))) this.el.style.setProperty('--ad', EDITION.adRoom[1] + 'px'); root.append(this.el); setHost(this.el); this.store = new Store(); this.assets = new Assets((k, e) => this.read(k, e)); this.assets.meta = k => this.store.project?.assets[k]?.sheet; this.library = new Library(this); this.player = new Player(this); this.mode = 'scene'; this.setTheme(pref('theme') === 'light' ? 'light' : 'dark', true);
     this.head = h('header.top'); this.body = h('div.body'); this.el.append(this.head, this.body); this.left = h('aside.dock.left', { 'aria-label': 'Things and library' }); this.mid = h('section.mid', { 'aria-label': 'Level view' }); this.right = h('aside.dock.right', { 'aria-label': 'Settings' }); this.full = h('section.full', { hidden: true }); this.home = h('section.home'); this.body.append(this.left, this.mid, this.right, this.full, this.home); this.sizers();
-    this.store.on('change', d => { this.busyRefresh(d); }); this.store.on('settled', () => this.busyRefresh()); this.store.on('select', () => { this.markTree(); this.refresh('right'); }); this.store.on('open', () => { this.treeQ = ''; this.widget = this.script = null; }); this.store.on('saved', () => { this.savedMark(); if (this.store.saved && this.store.project) this.watch(); });
+    this.store.on('change', d => { this.busyRefresh(d); }); this.store.on('settled', () => this.busyRefresh()); this.store.on('select', () => { this.markTree(); this.refresh('right'); }); this.store.on('open', () => { setTimeout(() => engine(this).catch(() => { }), 1500); this.treeQ = ''; this.widget = this.script = null; }); this.store.on('saved', () => { this.savedMark(); if (this.store.saved && this.store.project) this.watch(); });
     root.addEventListener('click', e => { this.byMouse = e.detail > 0; }, true); root.addEventListener('pointerdown', e => { this.down = true; const m = menuOpen(); if (m && !m.contains(e.target)) closeMenu(); }, true); for (const t of ['pointerup', 'pointercancel']) window.addEventListener(t, () => { this.down = false; setTimeout(() => this.flush(), 0); }, true); window.addEventListener('blur', () => closeMenu());
     window.addEventListener('keydown', e => this.key(e)); window.addEventListener('beforeunload', e => { if (this.store.project && !this.store.saved) { this.store.save(); e.preventDefault(); } }); document.addEventListener('visibilitychange', () => { if (document.hidden && this.store.project && !this.store.saved) this.store.save(); });
     window.addEventListener('dragover', e => { if ([...e.dataTransfer?.types || []].includes('Files')) e.preventDefault(); }); window.addEventListener('drop', e => { const f = [...e.dataTransfer?.files || []]; if (!f.length) return; e.preventDefault(); if (f.length === 1 && /\.(vgs|zip|json)$/i.test(f[0].name)) this.openFile(f[0]); else if (this.store.project) this.importFiles(f).then(k => k?.forEach(x => this.addAsset(x, { key: k.length > 1 }))); });
   }
   get two() { return is2D(this.store.scene); } get side() { return isSide(this.store.scene); }
-  async start() { this.drawHead(); this.showHome(); try { [this.makers] = await Promise.all([import(/* @vite-ignore */ new URL(this.base + 'templates.js', location.href).href).then(m => m.MAKERS), loadCatalog(o => this.lib('catalog.json', '').replace(/\/$/, ''))]); } catch (e) { toast(e.message + '. Check your connection and reload the page.', 'bad'); return; } this.showHome(); }
+  // a file of the studio itself. The page may bring its own way to get them (o.get)
+  async own(name, what = name) { try { const r = await (this.get ? this.get(name) : fetch(this.base + name)); if (r.ok) return r; } catch { /* told below */ } throw new Error(what + ' could not be loaded'); }
+  async ownModule(name) { if (!this.get) return import(/* @vite-ignore */ new URL(this.base + name, location.href).href); const u = URL.createObjectURL(new Blob([await (await this.own(name)).text()], { type: 'text/javascript' })); try { return await import(/* @vite-ignore */ u); } finally { URL.revokeObjectURL(u); } }
+  async start() { this.drawHead(); this.showHome(); try { [this.makers] = await Promise.all([this.ownModule('templates.js').then(m => m.MAKERS), loadCatalog(o => this.lib('catalog.json', '').replace(/\/$/, ''))]); } catch (e) { toast(e.message + '. Check your connection and reload the page.', 'bad'); return; } this.showHome(); }
   // ---- files ----
   read(key, ext) { const own = key[0] === 'i', f = own ? null : filesOf(key), x = own ? { ext: '' } : f.find(a => a.ext === ext) || f[0]; if (!own && !x) return Promise.reject(new Error('Unknown file ' + key)); const id = key + '|' + x.ext; if (!this.mem.has(id)) { const p = own ? disk.get('files', key).then(b => { if (!b) throw new Error('This file is not in this browser: ' + (this.store.project?.assets[key]?.name || key)); return b; }) : fetchBytes(this.lib(x.site, x.path), key); this.mem.set(id, p); p.catch(() => this.mem.delete(id)); if (this.mem.size > 500) this.mem.delete(this.mem.keys().next().value); } return this.mem.get(id); }
   fileName() { return (this.store.project?.settings.title || this.store.project?.name || 'game').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'game'; }
@@ -180,4 +183,4 @@ export class App {
 }
 const RAY = new THREE.Raycaster(), DOWN = new THREE.Vector3(0, -1, 0), structuredCloneSafe = o => JSON.parse(JSON.stringify(o || {}));
 export function mount(host, o) { const a = new App(host, o); a.start(); return a; }
-if (typeof document !== 'undefined') { const n = document.querySelector('[data-game-studio]'); if (n) window.gameStudio = mount(n, window.GAME_STUDIO || {}); }
+if (typeof document !== 'undefined') { const n = document.querySelector('[data-game-studio]'); if (n && !window.gameStudio) window.gameStudio = mount(n, window.GAME_STUDIO || {}); }

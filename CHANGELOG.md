@@ -2,6 +2,17 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.1] - 2026-12-26
+
+### Changed
+
+- The game engine loads as soon as a project is open, so Play starts at once
+- The README links to the live studio on vinish.dev
+
+### Fixed
+
+- Pressing Stop while a game was still loading, and then Play again, could start it twice
+
 ## [1.1.0] - 2026-12-26
 
 ### Added

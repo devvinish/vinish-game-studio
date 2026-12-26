@@ -11,6 +11,8 @@
 [![Studio: AGPL-3.0](https://img.shields.io/badge/studio-AGPL--3.0-3b8fe8)](LICENSE)
 [![Engine: MIT](https://img.shields.io/badge/engine-MIT-5fd394)](src/engine/LICENSE)
 
+**[Open the studio on vinish.dev](https://vinish.dev/game-studio)** (free, no account)
+
 [Quick start](#quick-start) · [What you can make](#what-you-can-make) · [Your own library](docs/LIBRARY.md) · [How it is built](docs/ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md)
 
 <img src="docs/images/editor.webp" alt="The studio with a race track open: the list of things on the left, the level in the middle and the settings on the right">
@@ -18,6 +20,8 @@
 </div>
 
 Game Studio is a level editor, a game engine and a one-click exporter in one web page. Place things in a level, give them behaviours such as *drive*, *chase* or *open*, press **Play**, and download a finished game with its source code. Everything stays on your computer: no account, no server, no tracking.
+
+You can use it right away at [vinish.dev/game-studio](https://vinish.dev/game-studio). That page runs the same studio with the free vinish.dev library of 3D models and sounds. This repository has the studio's code and a small starter library, and you add your own files to it.
 
 ## Quick start
 

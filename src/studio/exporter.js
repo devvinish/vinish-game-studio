@@ -25,7 +25,7 @@ export function credits(p, files) {
   if (by.i) { L.push('Files added by the maker of this game:'); for (const x of by.i) L.push('  - ' + (p.assets[x]?.name || x)); L.push(''); } if (p.settings.credits) L.push(p.settings.credits, '');
   L.push('Built with Game Studio (engine: MIT), three.js (MIT) and Rapier (Apache-2.0). Their licences are in LICENSES.txt.', ''); return L.join('\n');
 }
-let src; const source = app => src ||= fetch(app.base + 'source.json').then(r => { if (!r.ok) throw new Error('The source files could not be loaded'); return r.json(); });
+let src; const source = app => src ||= app.own('source.json', 'The source files').then(r => r.json()).catch(e => { src = null; throw e; });
 const licences = S => ['Game Studio engine', '', S['engine/LICENSE'], '', '------------------------------------------------------------', 'three.js', '', S['vendor/three/LICENSE'], '', '------------------------------------------------------------', 'Rapier physics (@dimforge/rapier3d-compat)', '', S['vendor/rapier/LICENSE'], ''].join('\n');
 const page = (p, head, body) => `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<title>${esc(p.settings.title || p.name)}</title>\n<link rel="icon" href="data:,">\n<style>html,body{margin:0;height:100%;background:${/^#[0-9a-f]{3,8}$/i.test(p.settings.theme?.panel || '') ? p.settings.theme.panel : '#0f1420'};overflow:hidden}#game{position:fixed;inset:0}</style>\n${head}</head>\n<body>\n<div id="game"></div>\n${body}\n</body>\n</html>\n`;
 const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
